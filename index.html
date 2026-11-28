@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17365d"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.json?v=20261106-v73-management-overview"><link rel="stylesheet" href="style.css?v=20261106-v73-management-overview"><title>工廠工具箱 / Hộp công cụ nhà máy</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17365d"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.json?v=20261106-v73-management-overview"><link rel="stylesheet" href="style.css?v=20261128-fail-v2"><title>工廠工具箱 / Hộp công cụ nhà máy</title><style>
 #ribbonLayoutPage{padding-bottom:24px}#ribbonLayoutPage .ribbon-underfilled{background:#fff1d6;border-color:#d97706}#ribbonLayoutPage #ribbon_tableWarning{display:block;color:#9a3412;font-size:12px;font-weight:700;line-height:1.4;margin-top:4px;white-space:pre-line}#ribbonLayoutPage #ribbon_tableWarning[hidden]{display:none}#ribbonLayoutPage .ribbon-results{grid-template-columns:repeat(3,minmax(0,1fr))}#ribbonLayoutPage .ribbon-results .actual-result{min-width:0}#ribbonLayoutPage .ribbon-results .actual-result b{white-space:normal;overflow-wrap:anywhere}#ribbonLayoutPage h2{font-size:15px;color:#17365d;margin:12px 0 6px}#ribbonLayoutPage #ribbon_error{font-size:12px;color:#b42318;margin:6px 0}#ribbonLayoutPage #ribbon_error:empty{display:none}#ribbonLayoutPage .diagram{border:1px solid #b7c9d6;border-radius:10px;padding:8px;margin-top:8px;text-align:center;font-size:12px;color:#475569}#ribbonLayoutPage svg{width:100%;display:block}#ribbonLayoutPage .planrow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:7px 4px;border-bottom:1px solid #dbe4ed;font-size:12px;align-items:center}#ribbonLayoutPage .planrow b{text-align:right;color:#17365d}#ribbonLayoutPage .actual-mini-note{font-size:11px}#ribbonLayoutPage .actual-mini-note div{padding:4px 0;border-bottom:1px solid #e2e8f0}#ribbonLayoutPage .actual-mini-note div:last-child{border:0}
 
 </style></head><body><main class="wrap">
@@ -362,20 +362,23 @@
 
 <section id="testFailPage" class="page"><div class="card wide-card tf-card">
 <button class="back-btn" data-page="homePage">← 返回工具箱 / Trở về hộp công cụ</button>
-<div class="tf-head"><div><h1>測試 FAIL 即時處理</h1><p class="subtitle">Xử lý nhanh khi kết quả Test FAIL</p></div></div>
-<div class="tf-help"><div><b>用途：</b>已確認測試 FAIL 時，輸入報告上的測試項目關鍵字，選到正確項目後直接查看中越文說明與半成品／成品處理方式。</div><div><b>Mục đích:</b> Khi đã xác định kết quả test FAIL, nhập từ khóa của hạng mục trên báo cáo, chọn đúng hạng mục để xem giải thích Trung–Việt và phương án xử lý BTP/TP.</div></div>
-<div class="tf-search-grid">
-<label class="field tf-search-main"><span class="zh">測試項目關鍵字</span><span class="vi">Từ khóa hạng mục kiểm tra</span><input id="tfSearch" type="search" placeholder="例如：water、yellow、crocking、剝離 / Ví dụ: water, yellow, crocking..."></label>
-<label class="field"><span class="zh">品牌（可不選）</span><span class="vi">Thương hiệu (không bắt buộc)</span><input id="tfBrand" type="text" placeholder="可留空 / Có thể để trống"></label>
-<label class="field"><span class="zh">產品類別（可不選）</span><span class="vi">Loại sản phẩm (không bắt buộc)</span><input id="tfProduct" type="text" placeholder="可留空 / Có thể để trống"></label>
-</div>
-<div class="tf-filter-note">品牌與產品類別只是輔助篩選，可不選；目前以「測試項目字典」為主要資料來源，不使用「測試項目標準總表」的判定資料。<br>Thương hiệu và loại sản phẩm chỉ dùng để lọc phụ, có thể để trống; dữ liệu chính lấy từ sheet “測試項目字典”, không dùng dữ liệu phán định trong bảng tiêu chuẩn tổng.</div>
-<div class="tf-results-title"><b>搜尋結果 / Kết quả tìm kiếm</b><span id="tfCount">0</span></div><div id="tfResults" class="tf-results"></div>
-<div id="tfDetail" class="tf-detail hidden"><div class="tf-name-block"><div class="tf-en" id="tfEn"></div><div><b>中文：</b><span id="tfZh"></span></div><div><b>Tiếng Việt：</b><span id="tfVi"></span></div></div>
-<div class="tf-section"><h3>這項在測什麼？ / Hạng mục này kiểm tra gì?</h3><div class="tf-bilingual"><div><b>中文說明</b><p id="tfZhDesc"></p></div><div><b>Giải thích tiếng Việt</b><p id="tfViDesc"></p></div></div></div>
-<div class="tf-section"><h3>異常階段 / Giai đoạn phát sinh</h3><div class="tf-stage-buttons"><button type="button" id="tfBtpBtn" class="active">半成品 BTP / Bán thành phẩm</button><button type="button" id="tfTpBtn">成品 TP / Thành phẩm</button></div><div id="tfSolution" class="tf-solution"></div></div>
-<div class="tf-section tf-meta"><div><b>原報告寫法（若字典有填） / Cách ghi trên báo cáo:</b><span id="tfOriginal">—</span></div><div><b>備註 / Ghi chú:</b><span id="tfNote">—</span></div></div></div>
-</div></section>
+<div class="tf-head"><div><h1>測試 FAIL 即時處理</h1><p class="subtitle">Xử lý nhanh khi kết quả Test FAIL</p></div><button id="tfDownload" type="button" class="excel-btn">↓ 下載維護 Excel / Tải mẫu Excel</button></div>
+<div class="tf-controls"><div class="tf-search-grid">
+<label class="field tf-search-main"><span>測試項目 / Hạng mục test</span><input id="tfSearch" type="search" placeholder="water, yellow, crocking…"></label>
+<label class="field"><span>工段及製程 / Công đoạn</span><select id="tfProcess"></select></label>
+<label class="field"><span>油墨 / Loại mực</span><select id="tfInk"></select></label>
+<label class="field"><span>顏色 / Nhóm màu</span><select id="tfColor"></select></label>
+</div><div class="tf-control-foot"><small>製程、油墨、顏色可不選 / Các bộ lọc không bắt buộc</small><button id="tfReset" type="button" class="secondary-btn">清除 / Xóa bộ lọc</button></div>
+<details><summary>品牌及產品類別（可不選） / Thương hiệu và loại sản phẩm (không bắt buộc)</summary><div class="tf-extra"><label class="field">品牌 / Thương hiệu<input id="tfBrand" placeholder="可留空 / Có thể để trống"></label><label class="field">產品類別 / Loại sản phẩm<input id="tfProduct" placeholder="可留空 / Có thể để trống"></label></div><small>字典尚無品牌、產品對應時保留結果 / Giữ kết quả nếu từ điển chưa có dữ liệu thương hiệu, sản phẩm.</small></details></div>
+<div class="tf-workspace"><aside class="tf-side"><div class="tf-results-title"><b>測試項目 / Hạng mục</b><span id="tfCount"></span></div><div id="tfResults" class="tf-results"></div></aside>
+<div class="tf-main"><div id="tfEmpty" class="tf-small hidden">請搜尋測試項目 / Vui lòng tìm hạng mục test</div><div id="tfDetail" class="tf-detail hidden">
+<div class="tf-name-block"><div class="tf-en" id="tfEn"></div><div><span id="tfZh"></span> · <span id="tfVi"></span></div></div>
+<div class="tf-description"><h3>測試說明 / Giải thích thử nghiệm</h3><div class="tf-bilingual"><div id="tfZhDesc"></div><div id="tfViDesc"></div></div></div>
+<div class="tf-capability"><h3>⚠ 生產能力限制 / Giới hạn năng lực sản xuất</h3><small>非客戶允收標準 / Không phải tiêu chuẩn chấp nhận của khách hàng</small><div id="tfLimits"></div><div id="tfPossible"></div></div>
+<div id="tfCaution" class="tf-caution hidden">有相關限制時，須確認一般方案是否適用；不同限制不得互相覆蓋。 / Khi có giới hạn liên quan, cần xác nhận phương án chung có phù hợp; không ghi đè các giới hạn khác nhau.</div>
+<div class="tf-solutions"><article class="tf-stage tf-btp"><h3>半成品 BTP / Bán thành phẩm</h3><div class="tf-stage-body"><h4>特殊處理 / Xử lý đặc biệt</h4><div id="tfBtpSpecial"></div><h4>一般處理 / Xử lý chung</h4><div id="tfBtp" class="tf-text"></div></div></article><article class="tf-stage tf-tp"><h3>成品 TP / Thành phẩm</h3><div class="tf-stage-body"><h4>特殊處理 / Xử lý đặc biệt</h4><div id="tfTpSpecial"></div><h4>一般處理 / Xử lý chung</h4><div id="tfTp" class="tf-text"></div></div></article></div>
+<div id="tfMeta" class="tf-small"><b>原報告寫法 / Cách ghi trên báo cáo:</b> <span id="tfOriginal"></span> · <b>備註 / Ghi chú:</b> <span id="tfNote"></span></div></div>
+<details class="tf-pending"><summary>待確認／待對應資料 / Dữ liệu chờ xác nhận, đối chiếu</summary><div id="tfPending"></div></details></div></div></div></section>
 
 <section id="printingPage" class="page"><div class="card wide-card"><button class="back-btn" data-page="homePage">← 返回工具箱 / Trở về hộp công cụ</button><h1>批量印刷桌數試算</h1><p class="subtitle">Tính số bàn và thời gian in hàng loạt</p>
 <div class="help compact-help"><div><strong>可從 Excel 直接複製貼上多筆訂單</strong><span>Có thể sao chép trực tiếp nhiều đơn hàng từ Excel</span></div><div><strong>欄位順序：訂單量、單位、寬度mm、長度mm、印刷方式、單／雙面；未填時預設單面</strong><span>Thứ tự: SL đơn hàng, đơn vị, khổ mm, dài mm, phương pháp in, một/hai mặt; để trống sẽ mặc định một mặt</span></div></div>
@@ -468,7 +471,7 @@ window.phLoadMcFile = async function(file){
   for(let r=chosen.h.row+1;r<chosen.matrix.length;r++){const row=chosen.matrix[r]||[],get=k=>chosen.h.map[k]!=null?row[chosen.h.map[k]]:'';const mate=get('mcmate'),width=get('mcwidth'),unit=get('mcunit'),typeid=String(get('mctypeid')||'').trim();if(!norm(mate)||!widthKey(width)||!norm(unit))continue;rows++;if(!typeid)continue;withType++;const key=norm(mate)+'||'+widthKey(width)+'||'+norm(unit);if(!phMcMap.has(key))phMcMap.set(key,[]);phMcMap.get(key).push(typeid);}
   phMcLoaded={rows,withType,name:file.name||''};return phMcLoaded;
 };
-</script><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="app.js?v=20261113-v79-transfer-ref"></script><script>
+</script><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="app.js?v=20261128-fail-v2"></script><script>
 
 ;(()=>{
 'use strict';
