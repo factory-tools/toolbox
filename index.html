@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17365d"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.json?v=20261106-v73-management-overview"><link rel="stylesheet" href="style.css?v=20261128-fail-v2"><title>工廠工具箱 / Hộp công cụ nhà máy</title><style>
-#ribbonLayoutPage{padding-bottom:24px}#ribbonLayoutPage .ribbon-underfilled{background:#fff1d6;border-color:#d97706}#ribbonLayoutPage #ribbon_tableWarning{display:block;color:#9a3412;font-size:12px;font-weight:700;line-height:1.4;margin-top:4px;white-space:pre-line}#ribbonLayoutPage #ribbon_tableWarning[hidden]{display:none}#ribbonLayoutPage .ribbon-results{grid-template-columns:repeat(3,minmax(0,1fr))}#ribbonLayoutPage .ribbon-results .actual-result{min-width:0}#ribbonLayoutPage .ribbon-results .actual-result b{white-space:normal;overflow-wrap:anywhere}#ribbonLayoutPage h2{font-size:15px;color:#17365d;margin:12px 0 6px}#ribbonLayoutPage #ribbon_error{font-size:12px;color:#b42318;margin:6px 0}#ribbonLayoutPage #ribbon_error:empty{display:none}#ribbonLayoutPage .diagram{border:1px solid #b7c9d6;border-radius:10px;padding:8px;margin-top:8px;text-align:center;font-size:12px;color:#475569}#ribbonLayoutPage svg{width:100%;display:block}#ribbonLayoutPage .planrow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:7px 4px;border-bottom:1px solid #dbe4ed;font-size:12px;align-items:center}#ribbonLayoutPage .planrow b{text-align:right;color:#17365d}#ribbonLayoutPage .actual-mini-note{font-size:11px}#ribbonLayoutPage .actual-mini-note div{padding:4px 0;border-bottom:1px solid #e2e8f0}#ribbonLayoutPage .actual-mini-note div:last-child{border:0}
+#ribbonLayoutPage{padding-bottom:24px}#ribbonLayoutPage [hidden]{display:none!important}#ribbonLayoutPage .ribbon-underfilled{background:#fff1d6;border-color:#d97706}#ribbonLayoutPage #ribbon_tableWarning{display:block;color:#9a3412;font-size:12px;font-weight:700;line-height:1.4;margin-top:4px;white-space:pre-line}#ribbonLayoutPage #ribbon_tableWarning[hidden]{display:none}#ribbonLayoutPage .ribbon-results{grid-template-columns:repeat(3,minmax(0,1fr))}#ribbonLayoutPage .ribbon-results .actual-result{min-width:0}#ribbonLayoutPage .ribbon-results .actual-result b{white-space:normal;overflow-wrap:anywhere}#ribbonLayoutPage h2{font-size:15px;color:#17365d;margin:12px 0 6px}#ribbonLayoutPage #ribbon_error{font-size:12px;color:#b42318;margin:6px 0}#ribbonLayoutPage #ribbon_error:empty{display:none}#ribbonLayoutPage .diagram{border:1px solid #b7c9d6;border-radius:10px;padding:8px;margin-top:8px;text-align:center;font-size:12px;color:#475569}#ribbonLayoutPage svg{width:100%;display:block}#ribbonLayoutPage .planrow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:7px 4px;border-bottom:1px solid #dbe4ed;font-size:12px;align-items:center}#ribbonLayoutPage .planrow b{text-align:right;color:#17365d}#ribbonLayoutPage .actual-mini-note{font-size:11px}#ribbonLayoutPage .actual-mini-note div{padding:4px 0;border-bottom:1px solid #e2e8f0}#ribbonLayoutPage .actual-mini-note div:last-child{border:0}
 
 </style></head><body><main class="wrap">
 <section id="homePage" class="page active"><div class="card"><h1>工廠工具箱</h1><p class="subtitle">Hộp công cụ nhà máy</p><div class="tool-grid">
@@ -47,24 +47,25 @@
 <section id="ribbonLayoutPage" class="page"><div class="card actual-tool-card"><button class="back-btn compact-back" data-page="homePage">← 返回 / Trở về</button><h1>排帶計算工具</h1><p class="subtitle actual-subtitle">Công cụ tính xếp dây</p>
 <div class="actual-input-grid">
 <label class="field compact-field"><span class="zh">印刷方式</span><span class="vi">Phương pháp in</span><select id="ribbon_method"><option value="HAND">手印 / In tay</option><option value="K3">K3</option></select></label>
-<label class="field compact-field"><span class="zh">訂單量（PC）</span><span class="vi">SL đơn hàng (PC)</span><input id="ribbon_qty" type="number" min="1" step="1" inputmode="numeric" placeholder="3000"></label>
+<label class="field compact-field"><span class="zh">訂單單位</span><span class="vi">Đơn vị đơn hàng</span><select id="ribbon_unit" required><option value="" selected>請選擇 / Vui lòng chọn</option><option value="PC">PC</option><option value="Y">Y</option><option value="M">M</option></select></label>
+<label class="field compact-field"><span class="zh" id="ribbon_qtyZh">訂單量</span><span class="vi" id="ribbon_qtyVi">SL đơn hàng</span><input id="ribbon_qty" type="number" min="1" step="1" inputmode="numeric" placeholder="3000"></label>
 <label class="field compact-field"><span class="zh">帶寬（mm）</span><span class="vi">Khổ dây (mm)</span><input id="ribbon_width" type="number" min="0" step="any" inputmode="decimal" placeholder="16"></label>
-<label class="field compact-field"><span class="zh">每 PC 長度（mm）</span><span class="vi">Dài mỗi PC (mm)</span><input id="ribbon_length" type="number" min="0" step="any" inputmode="decimal" placeholder="92"></label>
+<label class="field compact-field" data-ribbon-pc hidden><span class="zh">每 PC 長度（mm）</span><span class="vi">Dài mỗi PC (mm)</span><input id="ribbon_length" type="number" min="0" step="any" inputmode="decimal" placeholder="92"></label>
 <label class="field compact-field key-field"><span class="zh">實際排帶條數</span><span class="vi">Số sợi xếp thực tế</span><input id="ribbon_strips" type="number" min="1" step="1" inputmode="numeric" placeholder="17"></label>
-<label class="field compact-field length-field"><span class="zh">可用桌長（Y）</span><span class="vi">Chiều dài bàn dùng được (Y)</span><input id="ribbon_table" type="number" min="0" step="any" value="25"><small id="ribbon_hint">手印預設 25Y，可修改 / In tay mặc định 25Y, có thể sửa</small></label>
+<label class="field compact-field length-field"><span class="zh">可用側長（Y）</span><span class="vi">Chiều dài đường dùng được (Y)</span><input id="ribbon_table" type="number" min="0" step="any" value="25"><small id="ribbon_hint">手印預設 25Y，可修改 / In tay mặc định 25Y, có thể sửa</small></label>
 <label class="field compact-field"><span class="zh">訂單損耗（%）</span><span class="vi">Hao hụt đơn hàng (%)</span><input id="ribbon_loss" type="number" min="0" step="any" value="0"></label>
 </div><p id="ribbon_error" role="status"></p>
-<div class="actual-results ribbon-results" id="ribbon_results" aria-live="polite">
-<div class="actual-result "><span>每條可做<br>PC tối đa mỗi sợi</span><b id="ribbon_per">—</b></div>
-<div class="actual-result "><span>每桌可做<br>PC tối đa mỗi bàn</span><b id="ribbon_capacity">—</b></div>
-<div class="actual-result "><span>每桌可印<br>Y tối đa mỗi bàn</span><b id="ribbon_yards">—</b></div>
+<div class="actual-results ribbon-results" id="ribbon_results" hidden aria-live="polite">
+<div class="actual-result " data-ribbon-pc hidden><span>每條可做<br>PC tối đa mỗi sợi</span><b id="ribbon_per">—</b></div>
+<div class="actual-result " data-ribbon-pc hidden><span>每側可做<br>PC tối đa mỗi đường</span><b id="ribbon_capacity">—</b></div>
+<div class="actual-result "><span>每側可印<br>Y tối đa mỗi đường</span><b id="ribbon_yards">—</b></div>
 <div class="actual-result "><span>訂單損耗數量<br>SL hao hụt</span><b id="ribbon_waste">—</b></div>
 <div class="actual-result primary"><span>排帶數量<br>SL cần xếp dây</span><b id="ribbon_target">—</b></div>
-<div class="actual-result "><span>最後一桌每條需排<br>PC mỗi sợi bàn cuối</span><b id="ribbon_each">—</b></div>
-<div class="actual-result primary"><span>需要桌數<br>Số bàn cần xếp</span><b id="ribbon_count">—</b><small id="ribbon_tableWarning" role="status" hidden></small></div>
-<div class="actual-result primary"><span>最後一桌排帶長<br>Dài xếp dây bàn cuối</span><b id="ribbon_lastY">—</b></div>
-<div class="actual-result "><span>最後一桌實排數量<br>SL xếp thực tế bàn cuối</span><b id="ribbon_lastQty">—</b></div>
-</div><div id="ribbon_plan" hidden><h2>排帶安排 / Kế hoạch xếp dây</h2><div id="ribbon_rows"></div><div class="diagram"><svg id="ribbon_drawing" viewBox="0 0 560 160" role="img" aria-label="最後一桌排帶示意 / Minh họa xếp dây bàn cuối"></svg><div id="ribbon_diagramText"></div></div><div class="actual-mini-note" id="ribbon_notes"></div></div></div></section>
+<div class="actual-result "><span>最後一側每條需排<br><span id="ribbon_eachUnit" style="display:inline">PC</span> mỗi sợi đường cuối</span><b id="ribbon_each">—</b></div>
+<div class="actual-result primary"><span>需要側數<br>Số đường cần xếp</span><b id="ribbon_count">—</b><small id="ribbon_tableWarning" role="status" hidden></small></div>
+<div class="actual-result primary"><span>最後一側排帶長<br>Dài xếp dây đường cuối</span><b id="ribbon_lastY">—</b></div>
+<div class="actual-result "><span>最後一側實排數量<br>SL xếp thực tế đường cuối</span><b id="ribbon_lastQty">—</b></div>
+</div><div id="ribbon_plan" hidden><h2>排帶安排 / Kế hoạch xếp dây</h2><div id="ribbon_rows"></div><div class="diagram"><svg id="ribbon_drawing" viewBox="0 0 560 160" role="img" aria-label="最後一側排帶示意 / Minh họa xếp dây đường cuối"></svg><div id="ribbon_diagramText"></div></div><div class="actual-mini-note" id="ribbon_notes"></div></div></div></section>
 
 <section id="machinePrintPage" class="page"><div class="card machine-card">
 <button class="back-btn compact-back" data-page="homePage">← 返回 / Trở về</button>
@@ -477,7 +478,14 @@ window.phLoadMcFile = async function(file){
 'use strict';
 const $=id=>document.getElementById("ribbon_"+id), fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}), integer=n=>Number.isSafeInteger(n), ceilSafe=n=>Math.ceil(n-Number.EPSILON*Math.max(1,Math.abs(n))*4), floorSafe=n=>Math.floor(n+Number.EPSILON*Math.max(1,Math.abs(n))*4);
 // Round requested PC to nearest integer; round per-strand PC upward.
-function calculate(qty,loss,length,strips,table){
+function calculate(qty,loss,length,strips,table,unit="PC"){
+ if(unit!=="PC"){
+  const factor=unit==="M"?0.9144:1, target=qty*(1+loss/100), per=table*factor, capacity=per*strips;
+  if(!Number.isFinite(target)||!Number.isFinite(capacity)||target<=0||capacity<=0)return null;
+  const count=Math.max(1,ceilSafe(target/capacity)); if(!integer(count))return null;
+  const full=count-1, remaining=Math.min(capacity,target-full*capacity), each=remaining/strips, lastQty=remaining, lastY=each/factor;
+  return {target,per,capacity,count,full,remaining,each,lastQty,lastY,fullY:table,actual:target,waste:target-qty,yards:table*strips};
+ }
  const target=Math.round(qty*(1+loss/100)), per=floorSafe(table*914.4/length), capacity=per*strips;
  if(!integer(target)||!integer(capacity)||capacity<1||target<1) return null;
  const count=ceilSafe(target/capacity), full=count-1, remaining=target-full*capacity, each=ceilSafe(remaining/strips), lastQty=each*strips, lastY=each*length/914.4, fullY=per*length/914.4;
@@ -485,32 +493,40 @@ function calculate(qty,loss,length,strips,table){
 }
 const ids=['per','capacity','yards','waste','target','each','count','lastY','lastQty'];
 function reset(message){ids.forEach(id=>$(id).textContent='—');$('error').textContent=message;$('plan').hidden=true;$('tableWarning').hidden=true;$('tableWarning').textContent='';$('count').parentElement.classList.remove('ribbon-underfilled');}
-function draw(r,strips,table){
+function draw(r,strips,table,unit){
  const svg=$('drawing'), ratio=Math.min(1,r.lastY/table), x=20,y=34,w=520,h=94, end=x+w*ratio, shown=Math.min(strips,24), gap=h/shown;
- let html=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#eef2f6" stroke="#9fb5ca"/><text x="280" y="19" text-anchor="middle" font-size="13" fill="#17365d">${fmt(table)} Y — 可用桌長 / Dài bàn</text>`;
+ let html=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#eef2f6" stroke="#9fb5ca"/><text x="280" y="19" text-anchor="middle" font-size="13" fill="#17365d">${fmt(table)} Y — 可用側長 / Dài đường</text>`;
  for(let i=0;i<shown;i++)html+=`<rect x="${x}" y="${y+i*gap+gap*.22}" width="${Math.max(0,end-x)}" height="${gap*.56}" rx="1" fill="#5385ad"/>`;
  html+=`<path d="M${end} 29 V137" stroke="#d97706" stroke-dasharray="4 3"/><text x="280" y="151" text-anchor="middle" font-size="13" font-weight="bold" fill="#17365d">${fmt(r.lastY)} Y — 排帶長 / Dài xếp dây</text>`;svg.innerHTML=html;
- $('diagramText').textContent=`${fmt(strips)} 條 / sợi · ${fmt(r.each)} PC / 條 (sợi)${strips>24?' · 示意簡化 / Minh họa rút gọn':''}`;
+ $('diagramText').textContent=`${fmt(strips)} 條 / sợi · ${fmt(r.each)} ${unit} / 條 (sợi)${strips>24?' · 示意簡化 / Minh họa rút gọn':''}`;
 }
 function render(){
- const fields=['qty','loss','length','strips','table','width'];
+ const unit=$('unit').value, pc=unit==='PC';
+ document.querySelectorAll('#ribbonLayoutPage [data-ribbon-pc]').forEach(el=>el.hidden=!pc);
+ $('qtyZh').textContent='訂單量'+(unit?'（'+unit+'）':''); $('qtyVi').textContent='SL đơn hàng'+(unit?' ('+unit+')':'');
+ $('qty').step=pc?'1':'any'; $('qty').min=pc?'1':'0'; $('qty').inputMode=pc?'numeric':'decimal'; $('eachUnit').textContent=unit;
+ $('results').hidden=!unit;
+ if(!unit)return reset('請選擇訂單單位 / Vui lòng chọn đơn vị đơn hàng');
+ const fields=['qty','loss','strips','table','width',...(pc?['length']:[])];
  if(fields.some(id=>$(id).value.trim()===''))return reset('請填寫所有欄位 / Vui lòng nhập đủ các mục');
- const [qty,loss,length,strips,table,width]=fields.map(id=>Number($(id).value));
- if(![qty,loss,length,strips,table,width].every(Number.isFinite)||!integer(qty)||qty<=0||loss<0||length<=0||!integer(strips)||strips<=0||table<=0||width<=0)return reset('請輸入有效正數，訂單量及條數須為整數 / Nhập số hợp lệ; SL đơn hàng và số sợi phải là số nguyên dương');
- const r=calculate(qty,loss,length,strips,table);if(!r)return reset('桌長不足一個 PC 或數值超出範圍 / Bàn không đủ dài cho 1 PC hoặc số vượt giới hạn');
- $('error').textContent=''; ids.forEach(id=>$(id).textContent=fmt(r[id])+ (id==='count'?' 桌 / bàn':id==='yards'||id==='lastY'?' Y':' PC'));
- const partial=r.lastQty<r.capacity;
+ const [qty,loss,strips,table,width]=fields.map(id=>Number($(id).value)),length=pc?Number($('length').value):0;
+ if(![qty,loss,length,strips,table,width].every(Number.isFinite)||(pc&&!integer(qty))||qty<=0||loss<0||(pc&&length<=0)||!integer(strips)||strips<=0||table<=0||width<=0)return reset(pc?'請輸入有效正數，訂單量及條數須為整數 / Nhập số hợp lệ; SL đơn hàng và số sợi phải là số nguyên dương':'請輸入有效正數，條數須為整數 / Nhập số hợp lệ; số sợi phải là số nguyên dương');
+ const r=calculate(qty,loss,length,strips,table,unit);if(!r)return reset(pc?'側長不足一個 PC 或數值超出範圍 / Đường không đủ dài cho 1 PC hoặc số vượt giới hạn':'數值超出範圍 / Số vượt giới hạn');
+ $('error').textContent=''; ids.forEach(id=>$(id).textContent=fmt(r[id])+ (id==='count'?' 側 / đường':id==='yards'||id==='lastY'?' Y':' '+unit));
+ const partial=pc?r.lastQty<r.capacity:r.capacity-r.lastQty>Number.EPSILON*Math.max(1,r.capacity)*8;
  $('tableWarning').hidden=!partial; $('count').parentElement.classList.toggle('ribbon-underfilled',partial);
- $('tableWarning').textContent=partial?`${r.count===1?'未滿一桌 / Chưa đầy một bàn':'最後一桌未滿 / Bàn cuối chưa đầy'}\n${fmt(r.lastQty/r.capacity*100)}% · 剩餘 / Còn trống ${fmt(r.capacity-r.lastQty)} PC`:'';
+ $('tableWarning').textContent=partial?`${r.count===1?'未滿一側 / Chưa đầy một đường':'最後一側未滿 / Đường cuối chưa đầy'}\n${fmt(r.lastQty/r.capacity*100)}% · 剩餘 / Còn trống ${fmt(r.capacity-r.lastQty)} ${unit}`:'';
  $('plan').hidden=false;
- const fullLabel=r.full?`<div class="planrow"><span>第 1${r.full>1?'–'+fmt(r.full):''} 桌（滿桌）<br>Bàn 1${r.full>1?'–'+fmt(r.full):''} (đầy)</span><b>${fmt(r.capacity)} PC / bàn</b><b>${fmt(r.fullY)} Y</b></div>`:'';
- $('rows').innerHTML=fullLabel+`<div class="planrow"><span>第 ${fmt(r.count)} 桌${r.remaining===r.capacity?'（滿桌）':''}<br>Bàn ${fmt(r.count)}${r.remaining===r.capacity?' (đầy)':''}</span><b>${fmt(r.lastQty)} PC</b><b>${fmt(r.lastY)} Y</b></div><div class="planrow"><span>實際總排帶量<br>Tổng SL xếp thực tế</span><b>${fmt(r.actual)} PC</b><b>+${fmt(r.actual-r.target)} PC</b></div>`;
- draw(r,strips,table);
- const notes=[`排帶數量 / SL cần xếp = ${fmt(qty)} × (1 + ${fmt(loss)}%) ≈ ${fmt(r.target)} PC（四捨五入 / Làm tròn）`,`損耗數量 / SL hao hụt = ${fmt(r.target)} − ${fmt(qty)} = ${fmt(r.waste)} PC`,`每條可做 / PC tối đa mỗi sợi = ${fmt(table)} × 914.4 ÷ ${fmt(length)} → ${fmt(r.per)} PC（捨去 / Làm tròn xuống）`,`每桌可做 / PC tối đa mỗi bàn = ${fmt(r.per)} × ${fmt(strips)} = ${fmt(r.capacity)} PC`,`每桌可印 / Y tối đa mỗi bàn = ${fmt(table)} × ${fmt(strips)} = ${fmt(r.yards)} Y`,`需要桌數 / Số bàn = ${fmt(r.target)} ÷ ${fmt(r.capacity)} → ${fmt(r.count)}（進位 / Làm tròn lên）`,`最後一桌需求 / SL cần ở bàn cuối = ${fmt(r.target)} − ${fmt(r.full)} × ${fmt(r.capacity)} = ${fmt(r.remaining)} PC`,`每條需排 / PC mỗi sợi = ${fmt(r.remaining)} ÷ ${fmt(strips)} → ${fmt(r.each)} PC（進位 / Làm tròn lên）`,`最後一桌實排 / SL xếp thực tế bàn cuối = ${fmt(r.each)} × ${fmt(strips)} = ${fmt(r.lastQty)} PC`,`最後一桌排帶長 / Dài xếp bàn cuối = ${fmt(r.each)} × ${fmt(length)} ÷ 914.4 ≈ ${fmt(r.lastY)} Y`,`滿桌實排長 / Dài xếp bàn đầy = ${fmt(r.per)} × ${fmt(length)} ÷ 914.4 ≈ ${fmt(r.fullY)} Y；長度顯示兩位小數 / Hiển thị chiều dài đến 2 chữ số thập phân`,`帶寬 ${fmt(width)} mm 僅供辨識，不參與計算 / Khổ dây chỉ dùng để nhận biết, không tham gia tính toán.`];
+ const fullLabel=r.full?`<div class="planrow"><span>第 1${r.full>1?'–'+fmt(r.full):''} 側（滿側）<br>Đường 1${r.full>1?'–'+fmt(r.full):''} (đầy)</span><b>${fmt(r.capacity)} ${unit} / đường</b><b>${fmt(r.fullY)} Y</b></div>`:'';
+ $('rows').innerHTML=fullLabel+`<div class="planrow"><span>第 ${fmt(r.count)} 側${!partial?'（滿側）':''}<br>Đường ${fmt(r.count)}${!partial?' (đầy)':''}</span><b>${fmt(r.lastQty)} ${unit}</b><b>${fmt(r.lastY)} Y</b></div><div class="planrow"><span>實際總排帶量<br>Tổng SL xếp thực tế</span><b>${fmt(r.actual)} ${unit}</b><b>+${fmt(r.actual-r.target)} ${unit}</b></div>`;
+ draw(r,strips,table,unit);
+ const notes=pc?[`排帶數量 / SL cần xếp = ${fmt(qty)} × (1 + ${fmt(loss)}%) ≈ ${fmt(r.target)} PC（四捨五入 / Làm tròn）`,`損耗數量 / SL hao hụt = ${fmt(r.target)} − ${fmt(qty)} = ${fmt(r.waste)} PC`,`每條可做 / PC tối đa mỗi sợi = ${fmt(table)} × 914.4 ÷ ${fmt(length)} → ${fmt(r.per)} PC（捨去 / Làm tròn xuống）`,`每側可做 / PC tối đa mỗi đường = ${fmt(r.per)} × ${fmt(strips)} = ${fmt(r.capacity)} PC`,`每側可印 / Y tối đa mỗi đường = ${fmt(table)} × ${fmt(strips)} = ${fmt(r.yards)} Y`,`需要側數 / Số đường = ${fmt(r.target)} ÷ ${fmt(r.capacity)} → ${fmt(r.count)}（進位 / Làm tròn lên）`,`最後一側需求 / SL cần ở đường cuối = ${fmt(r.target)} − ${fmt(r.full)} × ${fmt(r.capacity)} = ${fmt(r.remaining)} PC`,`每條需排 / PC mỗi sợi = ${fmt(r.remaining)} ÷ ${fmt(strips)} → ${fmt(r.each)} PC（進位 / Làm tròn lên）`,`最後一側實排 / SL xếp thực tế đường cuối = ${fmt(r.each)} × ${fmt(strips)} = ${fmt(r.lastQty)} PC`,`最後一側排帶長 / Dài xếp đường cuối = ${fmt(r.each)} × ${fmt(length)} ÷ 914.4 ≈ ${fmt(r.lastY)} Y`,`滿側實排長 / Dài xếp đường đầy = ${fmt(r.per)} × ${fmt(length)} ÷ 914.4 ≈ ${fmt(r.fullY)} Y；長度顯示兩位小數 / Hiển thị chiều dài đến 2 chữ số thập phân`,`帶寬 ${fmt(width)} mm 僅供辨識，不參與計算 / Khổ dây chỉ dùng để nhận biết, không tham gia tính toán.`]
+ : [`排帶數量 / SL cần xếp = ${fmt(qty)} × (1 + ${fmt(loss)}%) = ${fmt(r.target)} ${unit}`,`損耗數量 / SL hao hụt = ${fmt(r.target)} − ${fmt(qty)} = ${fmt(r.waste)} ${unit}`,`每側可印 / Y tối đa mỗi đường = ${fmt(table)} × ${fmt(strips)} = ${fmt(r.yards)} Y`,`每側容量（計算用） / Sức chứa mỗi đường (để tính) = ${fmt(r.yards)} Y${unit==='M'?' × 0.9144 = '+fmt(r.capacity)+' M':''}`,`需要側數 / Số đường = ${fmt(r.target)} ÷ ${fmt(r.capacity)} → ${fmt(r.count)}（進位 / Làm tròn lên）`,`最後一側需求 / SL cần ở đường cuối = ${fmt(r.target)} − ${fmt(r.full)} × ${fmt(r.capacity)} = ${fmt(r.remaining)} ${unit}`,`最後一側每條需排 / SL mỗi sợi đường cuối = ${fmt(r.remaining)} ÷ ${fmt(strips)} = ${fmt(r.each)} ${unit}`,`最後一側排帶長 / Dài xếp đường cuối = ${fmt(r.each)} ${unit}${unit==='M'?' ÷ 0.9144':''} ≈ ${fmt(r.lastY)} Y`,`最後一側實排 / SL xếp thực tế đường cuối = ${fmt(r.lastQty)} ${unit}`,`長度顯示最多兩位小數，計算不提前進位 / Hiển thị tối đa 2 chữ số thập phân, không làm tròn trước khi tính`,`帶寬 ${fmt(width)} mm 僅供辨識，不參與計算 / Khổ dây chỉ dùng để nhận biết, không tham gia tính toán.`];
  $('notes').innerHTML=notes.map(n=>`<div>${n}</div>`).join('');
 }
 if(typeof document!=='undefined'){
  $('method').addEventListener('change',()=>{const k=$('method').value==='K3';$('table').value=k?29:25;$('hint').textContent=k?'K3 預設 29Y，可修改 / K3 mặc định 29Y, có thể sửa':'手印預設 25Y，可修改 / In tay mặc định 25Y, có thể sửa';render();});
+ $('unit').addEventListener('change',render);
  ['qty','loss','length','strips','table','width'].forEach(id=>$(id).addEventListener('input',render));render();
 }
 
