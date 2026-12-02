@@ -65,7 +65,7 @@
 <div class="actual-result primary"><span>需要側數<br>Số đường cần xếp</span><b id="ribbon_count">—</b><small id="ribbon_tableWarning" role="status" hidden></small></div>
 <div class="actual-result primary"><span>最後一側排帶長<br>Dài xếp dây đường cuối</span><b id="ribbon_lastY">—</b></div>
 <div class="actual-result "><span>最後一側實排數量<br>SL xếp thực tế đường cuối</span><b id="ribbon_lastQty">—</b></div>
-</div><div id="ribbon_plan" hidden><h2>排帶安排 / Kế hoạch xếp dây</h2><div id="ribbon_rows"></div><div class="diagram"><svg id="ribbon_drawing" viewBox="0 0 560 160" role="img" aria-label="最後一側排帶示意 / Minh họa xếp dây đường cuối"></svg><div id="ribbon_diagramText"></div></div><div class="actual-mini-note" id="ribbon_notes"></div></div></div></section>
+</div><div id="ribbon_plan" hidden><h2>排帶安排 / Kế hoạch xếp dây</h2><div id="ribbon_rows"></div><div class="diagram"><svg id="ribbon_drawing" viewBox="0 0 560 238" role="img" aria-label="最後一側排帶示意 / Minh họa xếp dây đường cuối"></svg><div id="ribbon_diagramText"></div><div style="margin-top:6px;line-height:1.5">一側＝印刷桌其中一邊，非整桌；數量與長度均以單側計算。<br>1 đường = một bên của bàn in, không phải cả bàn; số lượng và chiều dài tính theo từng đường.</div></div><div class="actual-mini-note" id="ribbon_notes"></div></div></div></section>
 
 <section id="machinePrintPage" class="page"><div class="card machine-card">
 <button class="back-btn compact-back" data-page="homePage">← 返回 / Trở về</button>
@@ -494,11 +494,11 @@ function calculate(qty,loss,length,strips,table,unit="PC"){
 const ids=['per','capacity','yards','waste','target','each','count','lastY','lastQty'];
 function reset(message){ids.forEach(id=>$(id).textContent='—');$('error').textContent=message;$('plan').hidden=true;$('tableWarning').hidden=true;$('tableWarning').textContent='';$('count').parentElement.classList.remove('ribbon-underfilled');}
 function draw(r,strips,table,unit){
- const svg=$('drawing'), ratio=Math.min(1,r.lastY/table), x=20,y=34,w=520,h=94, end=x+w*ratio, shown=Math.min(strips,24), gap=h/shown;
- let html=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#eef2f6" stroke="#9fb5ca"/><text x="280" y="19" text-anchor="middle" font-size="13" fill="#17365d">${fmt(table)} Y — 可用側長 / Dài đường</text>`;
- for(let i=0;i<shown;i++)html+=`<rect x="${x}" y="${y+i*gap+gap*.22}" width="${Math.max(0,end-x)}" height="${gap*.56}" rx="1" fill="#5385ad"/>`;
- html+=`<path d="M${end} 29 V137" stroke="#d97706" stroke-dasharray="4 3"/><text x="280" y="151" text-anchor="middle" font-size="13" font-weight="bold" fill="#17365d">${fmt(r.lastY)} Y — 排帶長 / Dài xếp dây</text>`;svg.innerHTML=html;
- $('diagramText').textContent=`${fmt(strips)} 條 / sợi · ${fmt(r.each)} ${unit} / 條 (sợi)${strips>24?' · 示意簡化 / Minh họa rút gọn':''}`;
+ const svg=$('drawing'), ratio=Math.min(1,r.lastY/table), x=24,y=113,w=512,h=76,end=x+w*ratio,shown=Math.min(strips,24),gap=h/shown;
+ let html=`<text x="280" y="15" text-anchor="middle" font-size="13" fill="#17365d">印刷桌俯視 / Bàn in nhìn từ trên</text><rect x="${x-5}" y="27" width="${w+10}" height="168" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><rect x="${x}" y="34" width="${w}" height="64" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><text x="280" y="60" text-anchor="middle" font-size="13" fill="#64748b">另一側（不計入）</text><text x="280" y="79" text-anchor="middle" font-size="12" fill="#64748b">Đường còn lại (không tính)</text><path d="M${x} 105 H${x+w}" stroke="#64748b" stroke-dasharray="5 4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="#dc2626" stroke-width="2"/>`;
+ for(let i=0;i<shown;i++)html+=`<rect x="${x+1}" y="${y+i*gap+gap*.22}" width="${Math.max(0,end-x-1)}" height="${gap*.56}" rx="1" fill="#5385ad"/>`;
+ html+=`<path d="M${end} ${y-3} V${y+h+4}" stroke="#d97706" stroke-dasharray="4 3"/><text x="280" y="209" text-anchor="middle" font-size="13" font-weight="bold" fill="#17365d">最後一側 / Đường cuối: ${fmt(r.lastY)} Y</text><text x="280" y="228" text-anchor="middle" font-size="12" fill="#475569">可用側長 / Dài đường: ${fmt(table)} Y</text>`;svg.innerHTML=html;
+ $('diagramText').textContent=`紅框＝一側 / Khung đỏ = 1 đường · ${fmt(strips)} 條 / sợi · ${fmt(r.each)} ${unit} / 條 (sợi)${strips>24?' · 示意簡化 / Minh họa rút gọn':''}`;
 }
 function render(){
  const unit=$('unit').value, pc=unit==='PC';
